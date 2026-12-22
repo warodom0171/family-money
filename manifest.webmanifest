@@ -1,0 +1,25 @@
+{
+  "name": "เงินเข้า เงินออก",
+  "short_name": "เงินเข้า เงินออก",
+  "description": "แอปบันทึกรายรับรายจ่ายของครอบครัว",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFF4EC",
+  "theme_color": "#F5B8C8",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
