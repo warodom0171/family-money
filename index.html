@@ -103,3 +103,14 @@ async function loadSources(){let user=me,epoch=++sourceEpoch;if(!user)return;let
   document.querySelector('.app-version').textContent='เวอร์ชัน 85';
 })();
 </script>
+
+<style>#logoutConfirmDialog{position:fixed;inset:0;margin:auto}</style>
+<script>
+(()=>{
+  const list=$('updateItems'),entry=document.createElement('li');
+  entry.dataset.version='86';
+  entry.textContent='ข้อ 86: ป็อปอัปออกจากระบบอยู่ตรงกลางจอ';
+  list.start=86;list.prepend(entry);
+  document.querySelector('.app-version').textContent='เวอร์ชัน 86';
+})();
+</script>
