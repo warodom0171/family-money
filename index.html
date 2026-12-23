@@ -50,3 +50,26 @@ async function loadSources(){let user=me,epoch=++sourceEpoch;if(!user)return;let
   document.querySelector('.app-version').textContent='เวอร์ชัน 82';
 })();
 </script>
+<script>
+(()=>{
+  const button=$('logout'), signOut=button.onclick;
+  const dialog=document.createElement('dialog');
+  dialog.id='logoutConfirmDialog';
+  dialog.setAttribute('aria-labelledby','logoutConfirmTitle');
+  dialog.innerHTML='<form method="dialog"><h3 id="logoutConfirmTitle">ยืนยันการออกจากระบบ</h3><p>ต้องการออกจากระบบหรือไม่?</p><button type="submit" class="secondary" value="cancel" autofocus>ยกเลิก</button> <button type="submit" class="primary" value="confirm">ยืนยันออกจากระบบ</button></form>';
+  document.body.append(dialog);
+  button.onclick=()=>{
+    if(button.disabled||dialog.open)return;
+    dialog.returnValue='';
+    dialog.showModal();
+  };
+  dialog.addEventListener('close',()=>{
+    if(dialog.returnValue==='confirm')signOut.call(button);
+  });
+  const list=$('updateItems'),entry=document.createElement('li');
+  entry.dataset.version='83';
+  entry.textContent='ข้อ 83: ยืนยันก่อนออกจากระบบ';
+  list.start=83;list.prepend(entry);
+  document.querySelector('.app-version').textContent='เวอร์ชัน 83';
+})();
+</script>
