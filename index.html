@@ -114,3 +114,22 @@ async function loadSources(){let user=me,epoch=++sourceEpoch;if(!user)return;let
   document.querySelector('.app-version').textContent='เวอร์ชัน 86';
 })();
 </script>
+<style>#logoutConfirmDialog form{text-align:center} #logoutConfirmDialog .logout-actions{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px} #logoutConfirmDialog .logout-actions button{margin:0} #logout{zoom:1.2}</style>
+<script>
+(()=>{
+  const form=document.querySelector('#logoutConfirmDialog form');
+  const actions=document.createElement('div');
+  actions.className='logout-actions';
+  actions.append(...form.querySelectorAll('button'));
+  form.append(actions);
+  const list=$('updateItems'),entry=document.createElement('li');
+  entry.dataset.version='87';
+  entry.textContent='ข้อ 87: ตัวอักษรและปุ่มในป็อปอัปออกจากระบบอยู่กึ่งกลาง';
+  list.start=87;list.prepend(entry);
+  const next=document.createElement('li');
+  next.dataset.version='88';
+  next.textContent='ข้อ 88: ปุ่มออกจากระบบใหญ่ขึ้น 20% เด่นกว่าลบบัญชี';
+  list.start=88;list.prepend(next);
+  document.querySelector('.app-version').textContent='เวอร์ชัน 88';
+})();
+</script>
