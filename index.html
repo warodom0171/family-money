@@ -80,3 +80,26 @@ async function loadSources(){let user=me,epoch=++sourceEpoch;if(!user)return;let
   document.querySelector('.app-version').textContent='เวอร์ชัน 84';
 })();
 </script>
+
+<script>
+(()=>{
+  $('signup').onclick=()=>{
+    if(!$('login').reportValidity() || $('signup').disabled)return;
+    void run(async()=>{
+      const button=$('signup'), pw=$('pw');
+      button.disabled=true;
+      try{
+        const result=val(await db.auth.signUp({email:$('email').value,password:pw.value,options:{emailRedirectTo:location.origin+location.pathname}}));
+        pw.value='';
+        if(!result.session){msg('กรุณายืนยันอีเมลหรือเข้าสู่ระบบเพื่อสร้างบัญชีหลัก');return;}
+        if(me===result.session.user.id)await loadSources();
+      }finally{button.disabled=false;}
+    });
+  };
+  const list=$('updateItems'),entry=document.createElement('li');
+  entry.dataset.version='85';
+  entry.textContent='ข้อ 85: สมัครใหม่ได้บัญชีหลักทันทีที่สมัครเสร็จ';
+  list.start=85;list.prepend(entry);
+  document.querySelector('.app-version').textContent='เวอร์ชัน 85';
+})();
+</script>
