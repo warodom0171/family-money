@@ -21,24 +21,22 @@ async function loadSources(){let user=me,epoch=++sourceEpoch;if(!user)return;let
 
 <script>
 (()=>{
-  const signUp=db.auth.signUp.bind(db.auth);
-  db.auth.signUp=input=>signUp({...input,options:{...input.options,data:{...input.options?.data,starter_account_id:crypto.randomUUID()}}});
   const loadOriginal=loadSources;
-  let pending=null;
+  const pending=new Map();
   loadSources=async function(){
-    const owner=me, id=profileUser?.id===owner?profileUser?.user_metadata?.starter_account_id:null;
-    let failed=false;
-    if(owner && typeof id==='string' && /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)){
-      if(pending?.id!==id){
-        const job={id};
-        pending=job;
-        job.promise=(async()=>{
-          val(await db.from('accounts').upsert({id,user_id:owner,name:'บัญชีหลัก'},{onConflict:'id',ignoreDuplicates:true}));
-          if(me===owner) val(await db.auth.updateUser({data:{starter_account_id:null}}));
-        })().finally(()=>{if(pending===job)pending=null});
-      }
-      try{await pending.promise}catch{failed=true}
+    const owner=me;
+    if(!owner)return;
+    if(!pending.has(owner)){
+      const job=(async()=>{
+        const accounts=val(await db.from('accounts').select('id').eq('user_id',owner).limit(1));
+        if(me!==owner || accounts.length)return;
+        // Use a stable ID so concurrent app loads cannot create two starter accounts.
+        val(await db.from('accounts').upsert({id:owner,user_id:owner,name:'บัญชีหลัก'},{onConflict:'id',ignoreDuplicates:true}));
+      })().finally(()=>pending.delete(owner));
+      pending.set(owner,job);
     }
+    let failed=false;
+    try{await pending.get(owner)}catch{failed=true}
     if(me!==owner)return;
     await loadOriginal();
     if(failed && me===owner)msg('สร้างบัญชีหลักไม่สำเร็จ กรุณาลองเข้าสู่ระบบใหม่');
@@ -71,5 +69,14 @@ async function loadSources(){let user=me,epoch=++sourceEpoch;if(!user)return;let
   entry.textContent='ข้อ 83: ยืนยันก่อนออกจากระบบ';
   list.start=83;list.prepend(entry);
   document.querySelector('.app-version').textContent='เวอร์ชัน 83';
+})();
+</script>
+<script>
+(()=>{
+  const list=$('updateItems'),entry=document.createElement('li');
+  entry.dataset.version='84';
+  entry.textContent='ข้อ 84: ผู้ใช้ที่ยังไม่มีบัญชีเงินได้บัญชีหลักอัตโนมัติ';
+  list.start=84;list.prepend(entry);
+  document.querySelector('.app-version').textContent='เวอร์ชัน 84';
 })();
 </script>
