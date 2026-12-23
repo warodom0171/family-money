@@ -18,3 +18,35 @@ async function loadSources(){let user=me,epoch=++sourceEpoch;if(!user)return;let
 <script>
 (()=>{const dialog=$('loginErrorDialog');dialog.addEventListener('close',()=>{if(!$('login').hidden)$('pw').focus()});$('login').onsubmit=e=>{e.preventDefault();return run(async()=>{const pw=$('pw');const result=await db.auth.signInWithPassword({email:$('email').value,password:pw.value});if(result.error?.code==='invalid_credentials'||(!result.error?.code&&result.error?.message==='Invalid login credentials')){pw.value='';if(!dialog.open)dialog.showModal();return}val(result);pw.value=''})};const list=$('updateItems'),li=document.createElement('li');li.dataset.version='80';li.textContent='ข้อ 80: เพิ่มป๊อบอัพแจ้งเตือนชื่อและรหัสผ่านไม่ถูกต้อง';list.start=81;list.prepend(li);const newest=document.createElement('li');newest.dataset.version='81';newest.textContent='ข้อ 81: เซฟลำดับบัญชีที่เลื่อนไว้บนระบบ ใช้ข้ามเครื่องได้';list.prepend(newest);document.querySelector('.app-version').textContent='เวอร์ชัน 81'})();
 </script>
+
+<script>
+(()=>{
+  const signUp=db.auth.signUp.bind(db.auth);
+  db.auth.signUp=input=>signUp({...input,options:{...input.options,data:{...input.options?.data,starter_account_id:crypto.randomUUID()}}});
+  const loadOriginal=loadSources;
+  let pending=null;
+  loadSources=async function(){
+    const owner=me, id=profileUser?.id===owner?profileUser?.user_metadata?.starter_account_id:null;
+    let failed=false;
+    if(owner && typeof id==='string' && /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id)){
+      if(pending?.id!==id){
+        const job={id};
+        pending=job;
+        job.promise=(async()=>{
+          val(await db.from('accounts').upsert({id,user_id:owner,name:'บัญชีหลัก'},{onConflict:'id',ignoreDuplicates:true}));
+          if(me===owner) val(await db.auth.updateUser({data:{starter_account_id:null}}));
+        })().finally(()=>{if(pending===job)pending=null});
+      }
+      try{await pending.promise}catch{failed=true}
+    }
+    if(me!==owner)return;
+    await loadOriginal();
+    if(failed && me===owner)msg('สร้างบัญชีหลักไม่สำเร็จ กรุณาลองเข้าสู่ระบบใหม่');
+  };
+  const list=$('updateItems'),entry=document.createElement('li');
+  entry.dataset.version='82';
+  entry.textContent='ข้อ 82: สมัครใหม่ได้บัญชีเงินตัวอย่าง บัญชีหลัก อัตโนมัติ';
+  list.start=82;list.prepend(entry);
+  document.querySelector('.app-version').textContent='เวอร์ชัน 82';
+})();
+</script>
