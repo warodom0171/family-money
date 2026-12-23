@@ -13,3 +13,8 @@ async function loadSources(){let user=me,epoch=++sourceEpoch;if(!user)return;let
 (()=>{const list=document.getElementById('updateItems');if(list&&!list.querySelector('[data-version="79"]')){const li=document.createElement('li');li.dataset.version='79';li.textContent="ข้อ 79: เพิ่มปุ่มลบบัญชี ยืนยันรหัสผ่านก่อนลบ";list.start=79;list.prepend(li)}const v=document.querySelector('.app-version');if(v)v.textContent='เวอร์ชัน 79';})();
 </script>
 </body></html>
+<style>#loginErrorDialog{position:fixed;inset:0;margin:auto;width:min(calc(100% - 36px),420px);box-sizing:border-box;max-height:calc(100dvh - 40px);overflow:auto}</style>
+<dialog id=loginErrorDialog role=alertdialog aria-labelledby=loginErrorTitle aria-describedby=loginErrorText><h2 id=loginErrorTitle>เข้าสู่ระบบไม่สำเร็จ</h2><p id=loginErrorText>ชื่อและรหัสผ่านไม่ถูกต้อง กรุณากรอกใหม่อีกครั้ง</p><form method=dialog><button class=primary autofocus>ตกลง</button></form></dialog>
+<script>
+(()=>{const dialog=$('loginErrorDialog');dialog.addEventListener('close',()=>{if(!$('login').hidden)$('pw').focus()});$('login').onsubmit=e=>{e.preventDefault();return run(async()=>{const pw=$('pw');const result=await db.auth.signInWithPassword({email:$('email').value,password:pw.value});if(result.error?.code==='invalid_credentials'||(!result.error?.code&&result.error?.message==='Invalid login credentials')){pw.value='';if(!dialog.open)dialog.showModal();return}val(result);pw.value=''})};const list=$('updateItems'),li=document.createElement('li');li.dataset.version='80';li.textContent='ข้อ 80: เพิ่มป๊อบอัพแจ้งเตือนชื่อและรหัสผ่านไม่ถูกต้อง';list.start=80;list.prepend(li);document.querySelector('.app-version').textContent='เวอร์ชัน 80'})();
+</script>
