@@ -154,3 +154,35 @@ async function loadSources(){let user=me,epoch=++sourceEpoch;if(!user)return;let
   document.querySelector('.app-version').textContent='เวอร์ชัน 90';
 })();
 </script>
+<style>header:has(#picker:not([hidden])) .heroTop{-webkit-touch-callout:none;user-select:none}</style>
+<script>
+(()=>{
+  const banner=document.querySelector('main > header');
+  const picker=$('picker');
+  const interactive='button,a,input,select,textarea,label,[role="button"],[contenteditable="true"]';
+  const eligible=e=>!picker.hidden&&!e.target.closest(interactive);
+  let hold=null;
+  const reset=()=>{if(hold)clearTimeout(hold.timer);hold=null};
+  banner.addEventListener('pointerdown',e=>{
+    if(!e.isPrimary){reset();return}
+    if(e.button!==0||!eligible(e))return;
+    reset();
+    hold={id:e.pointerId,x:e.clientX,y:e.clientY,timer:setTimeout(()=>{
+      reset();
+      const open=$('openWallSettings'), dialog=$('wallSettingsDialog');
+      if(!picker.hidden&&open&&dialog&&!dialog.open&&!document.querySelector('dialog[open]'))open.click();
+    },550)};
+  });
+  window.addEventListener('pointermove',e=>{
+    if(hold?.id===e.pointerId&&Math.hypot(e.clientX-hold.x,e.clientY-hold.y)>10)reset();
+  },{passive:true});
+  for(const type of ['pointerup','pointercancel'])window.addEventListener(type,e=>{if(hold?.id===e.pointerId)reset()});
+  window.addEventListener('blur',reset);
+  banner.addEventListener('contextmenu',e=>{if(eligible(e)&&e.pointerType!=='mouse')e.preventDefault()});
+  const list=$('updateItems'),entry=document.createElement('li');
+  entry.dataset.version='91';
+  entry.textContent='ข้อ 91: กดค้างที่แบนเนอร์เพื่อเปิดเมนูเปลี่ยนรูป';
+  list.start=91;list.prepend(entry);
+  document.querySelector('.app-version').textContent='เวอร์ชัน 91';
+})();
+</script>
