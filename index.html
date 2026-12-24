@@ -144,3 +144,13 @@ async function loadSources(){let user=me,epoch=++sourceEpoch;if(!user)return;let
   document.querySelector('.app-version').textContent='เวอร์ชัน 89';
 })();
 </script>
+<style>#logoutConfirmDialog button[value="confirm"]{background:#a51e39;color:white;border-color:#a51e39}</style>
+<script>
+(()=>{
+  const list=$('updateItems'),entry=document.createElement('li');
+  entry.dataset.version='90';
+  entry.textContent='ข้อ 90: ปุ่มยืนยันออกจากระบบเป็นสีแดง';
+  list.start=90;list.prepend(entry);
+  document.querySelector('.app-version').textContent='เวอร์ชัน 90';
+})();
+</script>
