@@ -133,3 +133,14 @@ async function loadSources(){let user=me,epoch=++sourceEpoch;if(!user)return;let
   document.querySelector('.app-version').textContent='เวอร์ชัน 88';
 })();
 </script>
+
+<style>#entryDialog #entry > button.primary:not([type=button]){display:block;box-sizing:border-box;width:50%;min-height:48px;margin-inline:auto;font-size:1.2em}</style>
+<script>
+(()=>{
+  const list=$('updateItems'),entry=document.createElement('li');
+  entry.dataset.version='89';
+  entry.textContent='ข้อ 89: ปุ่มบันทึกใหญ่ขึ้นและอยู่กึ่งกลาง';
+  list.start=89;list.prepend(entry);
+  document.querySelector('.app-version').textContent='เวอร์ชัน 89';
+})();
+</script>
