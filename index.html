@@ -269,3 +269,24 @@ async function loadSources(){let user=me,epoch=++sourceEpoch;if(!user)return;let
 <script>(()=>{const list=document.getElementById('updateItems'),item=document.createElement('li');item.dataset.version='98';item.textContent='ข้อ 98: แก้หัววันที่ให้อยู่บรรทัดเดียว';list.start=98;list.prepend(item);document.querySelector('.app-version').textContent='เวอร์ชัน 98'})();</script>
 <style id="history-wide-actions">@media(width > 600px){table.history thead th:last-child{width:144px}table.history #rows td.history-actions{text-align:right;white-space:nowrap;overflow-wrap:normal}}</style>
 <script>(()=>{const list=document.getElementById('updateItems'),item=document.createElement('li');item.dataset.version='99';item.textContent='ข้อ 99: แก้จอกว้างให้ปุ่มไม่ยื่นเลยเส้นคั่น';list.start=99;list.prepend(item);document.querySelector('.app-version').textContent='เวอร์ชัน 99'})();</script>
+<style id="gold-year-end-style">
+html[data-year-end] :is(.season-snow,.snowbank,.winter-friends,.snow-friends-team){display:none!important}
+#gold-year-end-art{display:none}
+html[data-year-end] #gold-year-end-art{display:block;position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;opacity:.65}
+html[data-year-end] .theme-menu summary{color:inherit}
+html[data-year-end] .theme-menu [data-theme=gold]{border-color:#a47720;box-shadow:inset 0 0 0 1px #a47720}
+</style>
+<script>
+window.addEventListener('DOMContentLoaded',()=>{
+  const menu=document.querySelector('.theme-menu');if(!menu)return;
+  const root=document.documentElement,key='family-money-year-end-gold',summary=menu.querySelector('summary');
+  const button=document.createElement('button');button.type='button';button.dataset.theme='gold';button.textContent='ธีมสิ้นปีพลุทอง';menu.querySelector('div').append(button);
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.id='gold-year-end-art';svg.setAttribute('aria-hidden','true');svg.setAttribute('viewBox','0 0 420 850');svg.setAttribute('preserveAspectRatio','xMidYMid slice');
+  let art='';for(const [x,y,r] of [[28,120,52],[388,72,83],[395,485,54],[22,720,76],[386,815,42]]){
+    for(let i=0;i<22;i++){const a=i*Math.PI/11,d=r*(.64+.36*Math.sin(i*9)**2),cx=Math.cos(a),cy=Math.sin(a),color=i%3===0?'#fff2ae':i%3===1?'#ffc650':'#b68125';art+='<path d="M '+(x+cx*d*.36)+' '+(y+cy*d*.36)+' L '+(x+cx*d*.84)+' '+(y+cy*d*.84)+'" stroke="'+color+'" stroke-width="1.1" stroke-linecap="round"/><circle cx="'+(x+cx*d)+'" cy="'+(y+cy*d)+'" r="1.35" fill="'+color+'"/>';}
+  }svg.innerHTML=art;document.body.append(svg);
+  function draw(){const active=localStorage.getItem(key)==='1';root.toggleAttribute('data-year-end',active);button.setAttribute('aria-pressed',String(active));if(active){summary.textContent='ธีม: สิ้นปีพลุทอง';menu.querySelectorAll('button:not([data-theme=gold])').forEach(b=>b.setAttribute('aria-pressed','false'));}}
+  menu.addEventListener('click',e=>{const choice=e.target.closest('button[data-theme]');if(!choice)return;if(choice===button){e.stopImmediatePropagation();localStorage.setItem(key,'1');menu.open=false;draw();summary.focus();}else{localStorage.removeItem(key);draw();}},true);
+  window.addEventListener('storage',e=>{if(e.key===key&&e.newValue!=='1')summary.textContent='ธีม: '+(root.dataset.snow==='off'?'ปกติ':'คริสต์มาส');draw();});draw();
+});
+</script>
