@@ -223,3 +223,42 @@ async function loadSources(){let user=me,epoch=++sourceEpoch;if(!user)return;let
 <script>(()=>{const list=document.getElementById('updateItems'),item=document.createElement('li');item.dataset.version='94';item.textContent='ข้อ 94: เลือกเวลาเฉพาะชั่วโมงและนาที เอาปุ่มลัดออก';list.start=94;list.prepend(item);document.querySelector('.app-version').textContent='เวอร์ชัน 94'})();</script>
 
 
+<style>.history-actions:has(.repeat-entry95){flex-wrap:wrap}.repeat-entry95{white-space:nowrap}#entryTime93{min-height:44px}</style>
+<script>
+(()=>{
+  const clock=$('entryTime93'), day=$('day'), title=$('entryTitle');
+  const bangkokDay=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Bangkok',year:'numeric',month:'2-digit',day:'2-digit'});
+  const setNow=()=>{const now=new Date();day.value=bangkokDay.format(now);clock.value=timeFormat93.format(now).slice(0,5)};
+  let originalDay='';
+  const edit=openEntryEdit;
+  openEntryEdit=function(r){edit(r);originalDay=day.value};
+  const add=$('add').onclick;
+  $('add').onclick=function(e){add.call(this,e);if($('entryDialog').open)setNow()};
+  $('entry').addEventListener('submit',()=>{
+    if(editingEntry && day.value!==originalDay && clock.value)originalTime93='';
+  },true);
+  const render=historyRow;
+  historyRow=function(r){
+    render(r);
+    if(!me || (activeOwner && activeOwner!==me))return;
+    const actions=$('rows').lastElementChild.querySelector('.history-actions');
+    if(!actions)return;
+    const b=btn('ทำซ้ำ',()=>{
+      if(!me || (activeOwner && activeOwner!==me))return;
+      openEntryEdit(r);
+      editingEntry=null;
+      originalTime93='';
+      title.textContent='ทำซ้ำรายการ';
+      clock.required=true;
+      setNow();
+    });
+    b.type='button';
+    b.classList.add('repeat-entry95');
+    b.setAttribute('aria-label','ทำซ้ำ '+r.name);
+    actions.prepend(b);
+  };
+  const list=$('updateItems'),item=document.createElement('li');
+  item.dataset.version='95';item.textContent='ข้อ 95: ปรับวันและเวลาตามเวลาไทย และทำซ้ำรายการผ่านหน้ารายละเอียด';
+  list.start=95;list.prepend(item);document.querySelector('.app-version').textContent='เวอร์ชัน 95';
+})();
+</script>
