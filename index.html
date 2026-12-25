@@ -290,3 +290,4 @@ window.addEventListener('DOMContentLoaded',()=>{
   window.addEventListener('storage',e=>{if(e.key===key&&e.newValue!=='1')summary.textContent='ธีม: '+(root.dataset.snow==='off'?'ปกติ':'คริสต์มาส');draw();});draw();
 });
 </script>
+<script>(()=>{const list=document.getElementById('updateItems'),item=document.createElement('li');item.dataset.version='100';item.textContent='ข้อ 100: เพิ่มธีมสิ้นปีพลุทอง';list.start=100;list.prepend(item);document.querySelector('.app-version').textContent='เวอร์ชัน 100'})();</script>
