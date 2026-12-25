@@ -320,3 +320,12 @@ window.addEventListener('DOMContentLoaded',()=>{
  size();addEventListener('resize',()=>{size();if(reduced.matches)sync()});addEventListener('scroll',()=>{measured=0;if(reduced.matches)sync()},{passive:true});document.addEventListener('visibilitychange',sync);reduced.addEventListener('change',sync);new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['data-year-end']});sync();
 });
 </script>
+<style id="champagne-details-102">
+html[data-year-end] header{border-color:#e5c684!important;box-shadow:inset 0 2px 0 #fff8dd,inset 0 0 0 1px #d2a95580,0 10px 25px #805c2025!important}
+html[data-year-end] header .heroTop small::before{content:'✦';color:#916019!important;text-shadow:0 0 8px #ffdf83}
+html[data-year-end] :is(#add,#entryDialog #entry > button.primary:not([type="button"])){background:linear-gradient(124deg,#fff1c5 0%,#f5d892 52%,#e5b85e 100%)!important;color:#382408!important;box-shadow:inset 0 1px 0 #fff8de,0 3px 9px #875c2330!important;border-color:#b98532!important}
+html[data-year-end] #headerProfileName[data-boss]{background:linear-gradient(112deg,#fff5d4,#efcb79,#fff0bd)!important;color:#4c310b!important;box-shadow:inset 0 0 0 1px #b48538,0 2px 8px #98722c44!important;text-shadow:none!important}
+html[data-year-end] #totals{background:linear-gradient(155deg,#fffcf2,#fff6df)!important;border-color:#dfbd77!important;box-shadow:inset 0 0 0 1px #dfbd7744}
+html[data-year-end] #totals .total-net{background:linear-gradient(106deg,#faedc8,#f2d79a)!important;box-shadow:inset 0 1px 0 #fff9e6}
+</style>
+<script>(()=>{const list=document.getElementById('updateItems'),item=document.createElement('li');item.dataset.version='102';item.textContent='ข้อ 102: แต่งส่วนอื่นให้เข้าธีมสิ้นปี';list.start=102;list.prepend(item);document.querySelector('.app-version').textContent='เวอร์ชัน 102'})();</script>
