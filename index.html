@@ -186,3 +186,34 @@ async function loadSources(){let user=me,epoch=++sourceEpoch;if(!user)return;let
   document.querySelector('.app-version').textContent='เวอร์ชัน 91';
 })();
 </script>
+
+<style>
+.history #rows .history-day th{padding:10px 4px 4px;border-bottom:0;font-size:.75rem;font-weight:600;color:#7d7583;text-align:left}
+.history #rows .history-day:not(:first-child) th{border-top:1px solid var(--line,#e1dce5)}
+.history #rows .history-entry92 > td:first-child > small{display:none}
+</style>
+<script>
+(()=>{
+  const renderEntry=historyRow;
+  historyRow=function(r){
+    const rows=$('rows'),day=r.entry_date;
+    if(rows.lastElementChild?.dataset.entryDay!==day){
+      const header=rows.insertRow(), label=document.createElement('th');
+      header.className='history-day';
+      label.colSpan=3;
+      const time=document.createElement('time');
+      time.dateTime=day;
+      time.textContent=day.split('-').reverse().join('/');
+      label.append(time);header.append(label);
+    }
+    renderEntry(r);
+    rows.lastElementChild.dataset.entryDay=day;
+    rows.lastElementChild.classList.add('history-entry92');
+  };
+  const list=$('updateItems'),entry=document.createElement('li');
+  entry.dataset.version='92';
+  entry.textContent='ข้อ 92: แยกรายการบัญชีตามวัน พร้อมหัววันที่และเส้นคั่น';
+  list.start=92;list.prepend(entry);
+  document.querySelector('.app-version').textContent='เวอร์ชัน 92';
+})();
+</script>
